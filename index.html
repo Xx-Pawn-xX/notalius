@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0d1117">
+    <title>Notalius — Your Workspace</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">N</div>
+                <span>Notalius</span>
+                <span class="version">BETA</span>
+            </div>
+
+            <button class="new-note-btn" id="newNoteBtn">
+                <span>＋</span> New note
+                <kbd>⌘ N</kbd>
+            </button>
+
+            <div class="sidebar-section">
+                <div class="section-label">WORKSPACE</div>
+
+                <div class="nav-item active">
+                    <span>▤</span> All notes
+                    <span class="nav-count" id="noteCount">0</span>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <div class="section-label">YOUR NOTES</div>
+                <div class="notes-list" id="notesList"></div>
+            </div>
+
+            <div class="sidebar-bottom">
+
+                <div class="section-label">APPEARANCE</div>
+
+                <div class="color-options">
+                    <button class="color-dot purple active" data-color="#a78bfa" aria-label="Purple"></button>
+                    <button class="color-dot blue" data-color="#58a6ff" aria-label="Blue"></button>
+                    <button class="color-dot green" data-color="#3fb950" aria-label="Green"></button>
+                    <button class="color-dot orange" data-color="#f0883e" aria-label="Orange"></button>
+                    <button class="color-dot pink" data-color="#f778ba" aria-label="Pink"></button>
+                    <button class="color-dot cyan" data-color="#39c5cf" aria-label="Cyan"></button>
+                </div>
+
+                <div class="sidebar-footer">
+                    <span class="status-dot"></span>
+                    All changes saved locally
+                </div>
+
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main">
+
+            <header class="topbar">
+
+                <div class="breadcrumb">
+                    <span>Workspace</span>
+                    <span class="separator">/</span>
+                    <strong>Notes</strong>
+                </div>
+
+                <div class="top-actions">
+                    <button class="icon-btn" id="exportBtn" title="Export backup">
+                        ↓ <span>Export</span>
+                    </button>
+
+                    <button class="icon-btn" id="importBtn" title="Import backup">
+                        ↑ <span>Import</span>
+                    </button>
+
+                    <input type="file" id="importFile" accept=".json,application/json" hidden>
+                </div>
+
+            </header>
+
+            <section class="editor-area">
+
+                <div class="editor-header">
+
+                    <div class="editor-meta">
+                        <span class="live-indicator"></span>
+                        <span id="saveStatus">Ready</span>
+                        <span class="meta-divider">·</span>
+                        <span id="lastEdited">No note selected</span>
+                    </div>
+
+                    <button class="delete-btn" id="deleteBtn" title="Delete note">
+                        Delete note
+                    </button>
+
+                </div>
+
+                <div class="editor">
+
+                    <input
+                        type="text"
+                        id="noteTitle"
+                        class="title-input"
+                        placeholder="Untitled note"
+                        maxlength="120"
+                        disabled
+                    >
+
+                    <div class="editor-divider"></div>
+
+                    <textarea
+                        id="noteContent"
+                        class="content-input"
+                        placeholder="Start writing something brilliant..."
+                        disabled
+                    ></textarea>
+
+                </div>
+
+                <div class="editor-footer">
+                    <span id="wordCount">0 words</span>
+                    <span>Notalius Editor</span>
+                </div>
+
+            </section>
+
+            <!-- EMPTY STATE -->
+            <div class="empty-state" id="emptyState">
+
+                <div class="empty-icon">✎</div>
+
+                <h2>Your ideas deserve a home.</h2>
+
+                <p>Create your first note and start building your personal knowledge space.</p>
+
+                <button class="new-note-btn empty-create" id="emptyCreateBtn">
+                    ＋ Create your first note
+                </button>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
