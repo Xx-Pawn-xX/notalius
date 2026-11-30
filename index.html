@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#111315">
-    <meta name="description" content="Notalius - A quiet space for your ideas.">
+    <meta name="description" content="Notalius - Your personal knowledge workspace.">
     <title>Notalius</title>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -17,13 +17,12 @@
 
         <div class="brand">
             <div class="brand-icon">N</div>
-            <span>notalius</span>
-            <span class="version">2.0</span>
+            <span>Notalius</span>
+            <span class="version">3.0</span>
         </div>
 
         <button class="create-button" id="newNoteBtn">
-            <span>＋</span>
-            New note
+            <span>＋</span> New note
             <kbd>⌘ N</kbd>
         </button>
 
@@ -35,9 +34,7 @@
             <span class="note-count" id="noteCount">0</span>
         </div>
 
-        <div class="sidebar-heading notes-heading">
-            YOUR NOTES
-        </div>
+        <div class="sidebar-heading notes-heading">YOUR NOTES</div>
 
         <div class="notes-list" id="notesList"></div>
 
@@ -46,9 +43,7 @@
                 <span class="storage-dot"></span>
                 Stored locally
             </div>
-            <div class="sidebar-caption">
-                Notalius © 2026
-            </div>
+            <div class="sidebar-caption">Notalius 3.0</div>
         </div>
 
     </aside>
@@ -65,20 +60,9 @@
             </div>
 
             <div class="top-actions">
-                <button class="top-button" id="importBtn">
-                    ↑ Import
-                </button>
-
-                <button class="top-button export-button" id="exportBtn">
-                    ↓ Export backup
-                </button>
-
-                <input
-                    type="file"
-                    id="importFile"
-                    accept=".json,application/json"
-                    hidden
-                >
+                <button class="top-button" id="importBtn">↑ Import</button>
+                <button class="top-button export-button" id="exportBtn">↓ Export</button>
+                <input type="file" id="importFile" accept=".json,application/json" hidden>
             </div>
 
         </header>
@@ -91,40 +75,22 @@
                     <h1>Your notes</h1>
                     <p>A little space for everything on your mind.</p>
                 </div>
-
                 <span class="total-label" id="totalLabel">0 notes</span>
             </div>
 
-
             <div class="search-wrapper">
                 <span class="search-icon">⌕</span>
-                <input
-                    type="search"
-                    id="searchInput"
-                    placeholder="Search your notes..."
-                    autocomplete="off"
-                >
+                <input type="search" id="searchInput" placeholder="Search your notes..." autocomplete="off">
                 <kbd>⌘ K</kbd>
             </div>
 
-
             <div class="notes-grid" id="notesGrid"></div>
 
-
             <div class="empty-state" id="emptyState">
-
                 <div class="empty-symbol">✎</div>
-
                 <h2 id="emptyTitle">Nothing here yet.</h2>
-
-                <p id="emptyDescription">
-                    Create your first note and give your ideas a place to live.
-                </p>
-
-                <button class="create-button empty-create" id="emptyCreateBtn">
-                    ＋ Create a note
-                </button>
-
+                <p id="emptyDescription">Create your first note and give your ideas a place to live.</p>
+                <button class="create-button empty-create" id="emptyCreateBtn">＋ Create a note</button>
             </div>
 
         </section>
@@ -141,16 +107,15 @@
     <section class="editor-modal">
 
         <header class="modal-header">
-
             <div class="modal-brand">
                 <span class="modal-dot"></span>
-                NOTE EDITOR
+                NOTALIUS EDITOR
             </div>
 
-            <button class="close-button" id="closeEditor" aria-label="Close editor">
-                ×
-            </button>
-
+            <div class="modal-header-actions">
+                <button class="mode-button" id="viewToggle">◉ View mode</button>
+                <button class="close-button" id="closeEditor" aria-label="Close editor">×</button>
+            </div>
         </header>
 
 
@@ -161,14 +126,12 @@
                 <span id="saveStatus">Saved locally</span>
             </div>
 
-            <button class="delete-button" id="deleteBtn">
-                Delete note
-            </button>
+            <button class="delete-button" id="deleteBtn">Delete note</button>
 
         </div>
 
 
-        <div class="editor-content">
+        <div class="editor-content" id="editorContent">
 
             <input
                 type="text"
@@ -185,13 +148,38 @@
                 <span id="wordCount">0 words</span>
             </div>
 
+
+            <!-- SYMBOL TOOLBAR -->
+
+            <div class="symbol-toolbar">
+
+                <div class="symbol-toolbar-header">
+                    <span>SYMBOL LIBRARY</span>
+                    <button id="symbolToggle" class="symbol-toggle">Hide symbols −</button>
+                </div>
+
+                <div id="symbolPanel">
+
+                    <div class="symbol-categories" id="symbolCategories"></div>
+
+                    <div class="symbol-grid" id="symbolGrid"></div>
+
+                </div>
+
+            </div>
+
+
             <div class="editor-divider"></div>
+
 
             <textarea
                 id="noteContent"
                 class="content-input"
                 placeholder="Start writing your thoughts..."
+                spellcheck="true"
             ></textarea>
+
+            <div id="readingContent" class="reading-content" hidden></div>
 
         </div>
 
@@ -199,16 +187,11 @@
         <footer class="modal-footer">
 
             <div class="color-section">
-
                 <span class="color-label">NOTE COLOR</span>
-
                 <div class="color-picker" id="colorPicker"></div>
-
             </div>
 
-            <button class="done-button" id="doneBtn">
-                Done
-            </button>
+            <button class="done-button" id="doneBtn">Done</button>
 
         </footer>
 
