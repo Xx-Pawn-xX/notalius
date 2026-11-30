@@ -1,7 +1,6 @@
 
 /* =====================================
-   NOTALIUS 2.0
-   Application engine
+   NOTALIUS 3.0
 ===================================== */
 
 const STORAGE_KEY = "notalius_notes_v2";
@@ -33,7 +32,129 @@ const DEFAULT_COLOR = COLORS[9].value;
 
 
 // =====================================
-// DOM
+// SYMBOL LIBRARY
+// =====================================
+
+const SYMBOLS = {
+
+    "Mathematics": [
+        "±", "×", "÷", "=", "≠", "≈", "≡",
+        "<", ">", "≤", "≥", "∞", "√", "∛",
+        "∜", "∑", "∏", "∫", "∬", "∮", "∂",
+        "∇", "∆", "∝", "∴", "∵", "∠", "⊥",
+        "∥", "∣", "!", "∓", "∼", "≅", "∅"
+    ],
+
+    "Algebra": [
+        "x", "y", "z", "a", "b", "c",
+        "²", "³", "⁴", "⁵", "ⁿ", "⁻¹",
+        "₀", "₁", "₂", "₃", "₄", "₅",
+        "√", "√(", "(", ")", "[", "]",
+        "{", "}", "|x|", "f(x)", "g(x)",
+        "lim", "max", "min", "log", "ln"
+    ],
+
+    "Calculus": [
+        "∫", "∬", "∭", "∮", "∂", "∇",
+        "d/dx", "dy/dx", "dx", "dy", "dt",
+        "lim", "→", "∞", "Δx", "Δy",
+        "f'(x)", "f''(x)", "∂f/∂x",
+        "∂²f/∂x²", "∑", "∏", "∇²"
+    ],
+
+    "Geometry": [
+        "∠", "°", "△", "□", "○", "⊥",
+        "∥", "≅", "≈", "π", "θ", "α",
+        "β", "γ", "∴", "∵", "⌒",
+        "→", "↔", "⊙", "cm²", "m²"
+    ],
+
+    "Greek": [
+        "α", "β", "γ", "δ", "ε", "ζ",
+        "η", "θ", "ι", "κ", "λ", "μ",
+        "ν", "ξ", "ο", "π", "ρ", "σ",
+        "τ", "υ", "φ", "χ", "ψ", "ω",
+        "Γ", "Δ", "Θ", "Λ", "Ξ", "Π",
+        "Σ", "Φ", "Ψ", "Ω"
+    ],
+
+    "Chemistry": [
+        "→", "←", "⇌", "↔", "↑", "↓",
+        "Δ", "°C", "°F", "K", "pH",
+        "(s)", "(l)", "(g)", "(aq)",
+        "H₂O", "CO₂", "O₂", "H₂",
+        "Na⁺", "Cl⁻", "Ca²⁺", "SO₄²⁻",
+        "NO₃⁻", "NH₄⁺", "e⁻", "H⁺",
+        "⇄", "·", "→"
+    ],
+
+    "Physics": [
+        "λ", "ν", "μ", "Ω", "ℏ", "ħ",
+        "ε", "ρ", "Φ", "τ", "ω", "α",
+        "β", "γ", "θ", "Δ", "∇",
+        "F", "m", "v", "a", "g",
+        "c", "h", "G", "k", "q",
+        "E", "B", "I", "V", "R",
+        "W", "J", "N", "Pa"
+    ],
+
+    "Superscripts": [
+        "⁰", "¹", "²", "³", "⁴", "⁵",
+        "⁶", "⁷", "⁸", "⁹", "⁺", "⁻",
+        "⁼", "⁽", "⁾", "ⁿ", "ⁱ"
+    ],
+
+    "Subscripts": [
+        "₀", "₁", "₂", "₃", "₄", "₅",
+        "₆", "₇", "₈", "₉", "₊", "₋",
+        "₌", "₍", "₎", "ₐ", "ₑ", "ₕ",
+        "ᵢ", "ⱼ", "ₖ", "ₗ", "ₘ", "ₙ",
+        "ₒ", "ₚ", "ᵣ", "ₛ", "ₜ", "ᵤ",
+        "ᵥ", "ₓ"
+    ],
+
+    "Arrows": [
+        "→", "←", "↑", "↓", "↔", "↕",
+        "↗", "↘", "↙", "↖", "⇒", "⇐",
+        "⇑", "⇓", "⇔", "⇕", "⟶", "⟵",
+        "⟷", "↦", "↣", "↠", "⇌", "⟹"
+    ],
+
+    "Sets & Logic": [
+        "∈", "∉", "∋", "∅", "∪", "∩",
+        "⊂", "⊃", "⊆", "⊇", "∀", "∃",
+        "∄", "∧", "∨", "¬", "⇒", "⇔",
+        "⊕", "⊗", "⊥", "⊤", "∴", "∵"
+    ],
+
+    "Statistics": [
+        "μ", "σ", "σ²", "Σ", "x̄", "ȳ",
+        "P(A)", "P(B)", "P(A|B)", "∑",
+        "√", "≈", "≤", "≥", "n", "N",
+        "r", "R²", "χ²", "ρ", "Δ"
+    ],
+
+    "Money & Units": [
+        "€", "$", "£", "¥", "₹", "¢",
+        "°", "°C", "°F", "K", "km", "cm",
+        "mm", "m²", "cm²", "m³", "cm³",
+        "kg", "mg", "g", "L", "mL",
+        "Hz", "kHz", "MHz", "GHz", "ms",
+        "s", "min", "h", "W", "kW", "J"
+    ],
+
+    "Typography": [
+        "©", "®", "™", "§", "¶", "†",
+        "‡", "•", "…", "—", "–", "·",
+        "✓", "✗", "★", "☆", "∞", "※",
+        "「", "」", "『", "』", "°"
+    ]
+
+};
+
+
+// =====================================
+// DOM HELPERS
 // =====================================
 
 const $ = id => document.getElementById(id);
@@ -41,14 +162,13 @@ const $ = id => document.getElementById(id);
 const notesList = $("notesList");
 const notesGrid = $("notesGrid");
 
-const noteCount = $("noteCount");
-const totalLabel = $("totalLabel");
-
-const searchInput = $("searchInput");
-
-const editorModal = $("editorModal");
 const noteTitle = $("noteTitle");
 const noteContent = $("noteContent");
+
+const editorModal = $("editorModal");
+const editorContent = $("editorContent");
+
+const readingContent = $("readingContent");
 
 const colorPicker = $("colorPicker");
 
@@ -56,15 +176,15 @@ const saveStatus = $("saveStatus");
 const noteDate = $("noteDate");
 const wordCount = $("wordCount");
 
+const searchInput = $("searchInput");
+
 const emptyState = $("emptyState");
-const emptyTitle = $("emptyTitle");
-const emptyDescription = $("emptyDescription");
 
 const toast = $("toast");
 
 
 // =====================================
-// APPLICATION STATE
+// STATE
 // =====================================
 
 let notes = [];
@@ -73,7 +193,12 @@ let selectedColor = DEFAULT_COLOR;
 
 let saveTimer = null;
 let toastTimer = null;
+
 let isDirty = false;
+let isReadingMode = false;
+let symbolsVisible = true;
+
+let activeCategory = "Mathematics";
 
 
 // =====================================
@@ -92,24 +217,27 @@ function loadNotes() {
 
         if (!Array.isArray(parsed)) return [];
 
-        return parsed.filter(note =>
-            note &&
-            typeof note.id === "string" &&
-            typeof note.title === "string" &&
-            typeof note.content === "string" &&
-            COLORS.some(color => color.value === note.color)
-        ).map(note => ({
-            ...note,
-            color: note.color || DEFAULT_COLOR,
-            createdAt: note.createdAt || new Date().toISOString(),
-            updatedAt: note.updatedAt || new Date().toISOString()
-        }));
+        return parsed
+            .filter(note =>
+                note &&
+                typeof note.id === "string" &&
+                typeof note.title === "string" &&
+                typeof note.content === "string"
+            )
+            .map(note => ({
+                ...note,
+                color: COLORS.some(c => c.value === note.color)
+                    ? note.color
+                    : DEFAULT_COLOR,
+                createdAt: note.createdAt || new Date().toISOString(),
+                updatedAt: note.updatedAt || new Date().toISOString()
+            }));
 
     } catch (error) {
 
-        console.error("Loading error:", error);
+        console.error(error);
 
-        showToast("Could not load your notes.");
+        showToast("Could not load notes.");
 
         return [];
     }
@@ -129,7 +257,7 @@ function saveNotes() {
 
     } catch (error) {
 
-        console.error("Saving error:", error);
+        console.error(error);
 
         showToast("Storage full. Export a backup.");
 
@@ -149,6 +277,10 @@ function initialize() {
     renderAll();
 
     renderColorPicker();
+
+    renderSymbolCategories();
+
+    renderSymbolGrid();
 
     showEmptyState();
 }
@@ -196,19 +328,26 @@ function openEditor(id) {
     if (!note) return;
 
     activeNoteId = id;
-    selectedColor = note.color || DEFAULT_COLOR;
+
+    selectedColor = note.color;
+
     isDirty = false;
 
+    isReadingMode = false;
+
     noteTitle.value = note.title;
+
     noteContent.value = note.content;
 
-    updateWordCount();
-
     noteDate.textContent = formatDate(note.updatedAt);
+
+    updateWordCount();
 
     updateSaveStatus("Saved locally");
 
     renderColorPicker();
+
+    updateReadingMode();
 
     editorModal.classList.add("open");
 
@@ -224,6 +363,10 @@ function openEditor(id) {
 
 function closeEditor() {
 
+    if (isReadingMode) {
+        setReadingMode(false);
+    }
+
     flushSave();
 
     editorModal.classList.remove("open");
@@ -237,12 +380,12 @@ function closeEditor() {
 
 
 // =====================================
-// EDITING
+// EDITING AND AUTO SAVE
 // =====================================
 
 function markDirty() {
 
-    if (!activeNoteId) return;
+    if (!activeNoteId || isReadingMode) return;
 
     isDirty = true;
 
@@ -250,11 +393,7 @@ function markDirty() {
 
     clearTimeout(saveTimer);
 
-    saveTimer = setTimeout(() => {
-
-        saveCurrentNote();
-
-    }, 350);
+    saveTimer = setTimeout(saveCurrentNote, 350);
 }
 
 
@@ -267,16 +406,18 @@ function saveCurrentNote() {
     if (!note) return;
 
     note.title = noteTitle.value;
+
     note.content = noteContent.value;
+
     note.color = selectedColor;
 
     note.updatedAt = new Date().toISOString();
 
     const success = saveNotes();
 
-    isDirty = false;
-
     if (success) {
+
+        isDirty = false;
 
         updateSaveStatus("Saved locally");
 
@@ -300,6 +441,190 @@ function flushSave() {
     if (isDirty) {
         saveCurrentNote();
     }
+}
+
+
+// =====================================
+// SYMBOL CATEGORY NAVIGATION
+// =====================================
+
+function renderSymbolCategories() {
+
+    const container = $("symbolCategories");
+
+    container.innerHTML = "";
+
+    Object.keys(SYMBOLS).forEach(category => {
+
+        const button = document.createElement("button");
+
+        button.className = "category-button";
+
+        button.textContent = category;
+
+        button.type = "button";
+
+        if (category === activeCategory) {
+            button.classList.add("active");
+        }
+
+        button.addEventListener("click", () => {
+
+            activeCategory = category;
+
+            renderSymbolCategories();
+
+            renderSymbolGrid();
+
+        });
+
+        container.appendChild(button);
+
+    });
+
+}
+
+
+// =====================================
+// SYMBOL BUTTONS
+// =====================================
+
+function renderSymbolGrid() {
+
+    const grid = $("symbolGrid");
+
+    grid.innerHTML = "";
+
+    const symbols = SYMBOLS[activeCategory] || [];
+
+    symbols.forEach(symbol => {
+
+        const button = document.createElement("button");
+
+        button.className = "symbol-button";
+
+        button.type = "button";
+
+        button.textContent = symbol;
+
+        button.title = `Insert ${symbol}`;
+
+        button.addEventListener("click", () => {
+
+            insertSymbol(symbol);
+
+        });
+
+        grid.appendChild(button);
+
+    });
+
+}
+
+
+// =====================================
+// INSERT SYMBOL AT CURSOR
+// =====================================
+
+function insertSymbol(symbol) {
+
+    if (isReadingMode) return;
+
+    const start = noteContent.selectionStart;
+
+    const end = noteContent.selectionEnd;
+
+    const before = noteContent.value.slice(0, start);
+
+    const after = noteContent.value.slice(end);
+
+    noteContent.value = before + symbol + after;
+
+    const newPosition = start + symbol.length;
+
+    noteContent.focus();
+
+    noteContent.setSelectionRange(
+        newPosition,
+        newPosition
+    );
+
+    updateWordCount();
+
+    markDirty();
+
+}
+
+
+// =====================================
+// SYMBOL LIBRARY VISIBILITY
+// =====================================
+
+function toggleSymbols() {
+
+    symbolsVisible = !symbolsVisible;
+
+    $("symbolPanel").hidden = !symbolsVisible;
+
+    $("symbolToggle").textContent = symbolsVisible
+        ? "Hide symbols −"
+        : "Show symbols +";
+
+}
+
+
+// =====================================
+// READING MODE
+// =====================================
+
+function setReadingMode(enabled) {
+
+    if (enabled === isReadingMode) return;
+
+    if (enabled) {
+        flushSave();
+    }
+
+    isReadingMode = enabled;
+
+    updateReadingMode();
+
+}
+
+
+function updateReadingMode() {
+
+    editorModal.classList.toggle(
+        "reading-mode",
+        isReadingMode
+    );
+
+    $("viewToggle").textContent = isReadingMode
+        ? "✎ Edit mode"
+        : "◉ View mode";
+
+    noteTitle.readOnly = isReadingMode;
+
+    noteContent.hidden = isReadingMode;
+
+    readingContent.hidden = !isReadingMode;
+
+    if (isReadingMode) {
+
+        // textContent prevents note content from being
+        // interpreted as HTML.
+
+        readingContent.textContent =
+            noteContent.value || "This note is empty.";
+
+        updateSaveStatus("Reading mode");
+
+    } else {
+
+        updateSaveStatus("Saved locally");
+
+    }
+
 }
 
 
@@ -347,11 +672,12 @@ function renderColorPicker() {
         colorPicker.appendChild(button);
 
     });
+
 }
 
 
 // =====================================
-// RENDER EVERYTHING
+// RENDER ALL NOTES
 // =====================================
 
 function renderAll() {
@@ -369,11 +695,11 @@ function renderSidebar() {
 
     notesList.innerHTML = "";
 
-    const sortedNotes = [...notes].sort((a, b) =>
+    const sorted = [...notes].sort((a, b) =>
         new Date(b.updatedAt) - new Date(a.updatedAt)
     );
 
-    sortedNotes.forEach(note => {
+    sorted.forEach(note => {
 
         const item = document.createElement("div");
 
@@ -386,6 +712,7 @@ function renderSidebar() {
         const indicator = document.createElement("span");
 
         indicator.className = "note-indicator";
+
         indicator.style.backgroundColor = note.color;
 
         const title = document.createElement("span");
@@ -397,6 +724,8 @@ function renderSidebar() {
         item.append(indicator, title);
 
         item.addEventListener("click", () => {
+
+            if (note.id === activeNoteId) return;
 
             flushSave();
 
@@ -412,7 +741,7 @@ function renderSidebar() {
 
 
 // =====================================
-// RENDER NOTE CARDS
+// NOTE GRID
 // =====================================
 
 function renderGrid() {
@@ -422,14 +751,10 @@ function renderGrid() {
     const query = searchInput.value.trim().toLowerCase();
 
     const filtered = [...notes]
-        .filter(note => {
-
-            return (
-                note.title.toLowerCase().includes(query) ||
-                note.content.toLowerCase().includes(query)
-            );
-
-        })
+        .filter(note =>
+            note.title.toLowerCase().includes(query) ||
+            note.content.toLowerCase().includes(query)
+        )
         .sort((a, b) =>
             new Date(b.updatedAt) - new Date(a.updatedAt)
         );
@@ -442,6 +767,7 @@ function renderGrid() {
         card.className = "note-card";
 
         card.tabIndex = 0;
+
         card.setAttribute("role", "button");
 
         card.setAttribute(
@@ -450,16 +776,12 @@ function renderGrid() {
         );
 
 
-        // COLOR INDICATOR
-
         const color = document.createElement("div");
 
         color.className = "card-color";
 
         color.style.backgroundColor = note.color;
 
-
-        // TITLE
 
         const title = document.createElement("h3");
 
@@ -468,38 +790,32 @@ function renderGrid() {
         title.textContent = note.title.trim() || "Untitled note";
 
 
-        // PREVIEW
-
         const preview = document.createElement("p");
 
         preview.className = "card-preview";
 
-        preview.textContent =
-            note.content.trim() || "No content yet...";
+        preview.textContent = note.content.trim() || "No content yet...";
 
-
-        // FOOTER
 
         const footer = document.createElement("div");
 
         footer.className = "card-footer";
 
+
         const date = document.createElement("span");
 
         date.textContent = formatDate(note.updatedAt);
 
+
         const words = document.createElement("span");
 
-        words.textContent =
-            countWords(note.content) + " words";
+        words.textContent = countWords(note.content) + " words";
 
 
         footer.append(date, words);
 
         card.append(color, title, preview, footer);
 
-
-        // OPEN
 
         card.addEventListener("click", () => {
 
@@ -530,18 +846,18 @@ function renderGrid() {
 
         if (query) {
 
-            emptyTitle.textContent = "No notes found.";
+            $("emptyTitle").textContent = "No notes found.";
 
-            emptyDescription.textContent =
+            $("emptyDescription").textContent =
                 "Try another search term.";
 
             $("emptyCreateBtn").style.display = "none";
 
         } else {
 
-            emptyTitle.textContent = "Nothing here yet.";
+            $("emptyTitle").textContent = "Nothing here yet.";
 
-            emptyDescription.textContent =
+            $("emptyDescription").textContent =
                 "Create your first note and give your ideas a place to live.";
 
             $("emptyCreateBtn").style.display = "flex";
@@ -563,9 +879,9 @@ function renderGrid() {
 
 function updateCounts() {
 
-    noteCount.textContent = notes.length;
+    $("noteCount").textContent = notes.length;
 
-    totalLabel.textContent =
+    $("totalLabel").textContent =
         `${notes.length} ${notes.length === 1 ? "note" : "notes"}`;
 
 }
@@ -600,17 +916,14 @@ function deleteCurrentNote() {
 
     if (!activeNoteId) return;
 
-    const confirmed = confirm(
-        "Delete this note permanently?"
-    );
-
-    if (!confirmed) return;
+    if (!confirm("Delete this note permanently?")) return;
 
     clearTimeout(saveTimer);
 
     notes = notes.filter(n => n.id !== activeNoteId);
 
     activeNoteId = null;
+
     isDirty = false;
 
     saveNotes();
@@ -627,110 +940,21 @@ function deleteCurrentNote() {
 
 
 // =====================================
+// EMPTY STATE
+// =====================================
+
+function showEmptyState() {
+
+    renderGrid();
+
+}
+
+
+// =====================================
 // SEARCH
 // =====================================
 
 searchInput.addEventListener("input", renderGrid);
-
-
-// =====================================
-// IMPORT BACKUP
-// =====================================
-
-function importBackup(file) {
-
-    if (!file) return;
-
-    const reader = new FileReader();
-
-    reader.onload = () => {
-
-        try {
-
-            const data = JSON.parse(reader.result);
-
-            const imported = Array.isArray(data)
-                ? data
-                : data.notes;
-
-            if (!Array.isArray(imported)) {
-                throw new Error("Invalid backup.");
-            }
-
-            const validNotes = imported.filter(note =>
-
-                note &&
-                typeof note.title === "string" &&
-                typeof note.content === "string"
-
-            );
-
-            if (imported.length > 0 && validNotes.length === 0) {
-                throw new Error("No valid notes found.");
-            }
-
-            const confirmed = confirm(
-                `Import ${validNotes.length} notes? This replaces your current notes. Export a backup first if you want to keep them.`
-            );
-
-            if (!confirmed) return;
-
-            flushSave();
-
-            notes = validNotes.map(note => ({
-
-                id: crypto.randomUUID(),
-
-                title: note.title.slice(0, 120),
-
-                content: note.content,
-
-                color: COLORS.some(c => c.value === note.color)
-                    ? note.color
-                    : DEFAULT_COLOR,
-
-                createdAt: note.createdAt || new Date().toISOString(),
-
-                updatedAt: note.updatedAt || new Date().toISOString()
-
-            }));
-
-            if (!saveNotes()) {
-                showToast("Import failed. Storage may be full.");
-                notes = loadNotes();
-                return;
-            }
-
-            activeNoteId = null;
-
-            editorModal.classList.remove("open");
-
-            document.body.style.overflow = "";
-
-            renderAll();
-
-            showToast("Backup imported successfully.");
-
-        } catch (error) {
-
-            console.error(error);
-
-            showToast("Invalid backup file.");
-
-        }
-
-        $("importFile").value = "";
-
-    };
-
-    reader.onerror = () => {
-        showToast("Could not read the file.");
-        $("importFile").value = "";
-    };
-
-    reader.readAsText(file);
-
-}
 
 
 // =====================================
@@ -745,7 +969,7 @@ function exportBackup() {
 
         application: "Notalius",
 
-        version: 2,
+        version: 3,
 
         exportedAt: new Date().toISOString(),
 
@@ -776,6 +1000,114 @@ function exportBackup() {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
 
     showToast("Backup exported successfully.");
+
+}
+
+
+// =====================================
+// IMPORT BACKUP
+// =====================================
+
+function importBackup(file) {
+
+    if (!file) return;
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+
+        try {
+
+            const data = JSON.parse(reader.result);
+
+            const imported = Array.isArray(data)
+                ? data
+                : data.notes;
+
+            if (!Array.isArray(imported)) {
+                throw new Error("Invalid backup.");
+            }
+
+            const validNotes = imported.filter(note =>
+                note &&
+                typeof note.title === "string" &&
+                typeof note.content === "string"
+            );
+
+            if (imported.length > 0 && validNotes.length === 0) {
+                throw new Error("No valid notes found.");
+            }
+
+            if (!confirm(
+                `Import ${validNotes.length} notes? This replaces your current notes. Export a backup first if you want to keep them.`
+            )) return;
+
+            flushSave();
+
+            const previousNotes = notes;
+
+            notes = validNotes.map(note => ({
+
+                id: crypto.randomUUID(),
+
+                title: note.title.slice(0, 120),
+
+                content: note.content,
+
+                color: COLORS.some(c => c.value === note.color)
+                    ? note.color
+                    : DEFAULT_COLOR,
+
+                createdAt: note.createdAt || new Date().toISOString(),
+
+                updatedAt: note.updatedAt || new Date().toISOString()
+
+            }));
+
+            if (!saveNotes()) {
+
+                notes = previousNotes;
+
+                saveNotes();
+
+                renderAll();
+
+                showToast("Import failed. Storage may be full.");
+
+                return;
+            }
+
+            activeNoteId = null;
+
+            editorModal.classList.remove("open");
+
+            document.body.style.overflow = "";
+
+            renderAll();
+
+            showToast("Backup imported successfully.");
+
+        } catch (error) {
+
+            console.error(error);
+
+            showToast("Invalid backup file.");
+
+        }
+
+        $("importFile").value = "";
+
+    };
+
+    reader.onerror = () => {
+
+        showToast("Could not read the file.");
+
+        $("importFile").value = "";
+
+    };
+
+    reader.readAsText(file);
 
 }
 
@@ -859,6 +1191,15 @@ $("importFile").addEventListener("change", event => {
 
 });
 
+$("viewToggle").addEventListener("click", () => {
+
+    setReadingMode(!isReadingMode);
+
+});
+
+$("symbolToggle").addEventListener("click", toggleSymbols);
+
+
 noteTitle.addEventListener("input", markDirty);
 
 noteContent.addEventListener("input", () => {
@@ -870,7 +1211,7 @@ noteContent.addEventListener("input", () => {
 });
 
 
-// CLOSE WHEN CLICKING OUTSIDE
+// CLOSE BY CLICKING OUTSIDE
 
 editorModal.addEventListener("click", event => {
 
@@ -911,7 +1252,10 @@ document.addEventListener("keydown", event => {
 
     }
 
-    if (event.key === "Escape" && editorModal.classList.contains("open")) {
+    if (
+        event.key === "Escape" &&
+        editorModal.classList.contains("open")
+    ) {
 
         closeEditor();
 
@@ -930,7 +1274,7 @@ window.addEventListener("beforeunload", () => {
 
 
 // =====================================
-// START
+// START APPLICATION
 // =====================================
 
 initialize();
